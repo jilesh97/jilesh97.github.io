@@ -28,8 +28,8 @@ nav a:hover,.cv:hover,#watch:hover,footer a:hover,.dark summary:hover,.dark butt
 .cover {overflow:hidden; background:radial-gradient(ellipse at 80% 42%,#321a1c 0%,transparent 42%),var(--ink)}
 .intro {display:flex; align-items:center; justify-content:space-between; gap:32px; min-height:clamp(490px,42vw,680px); padding:clamp(40px,4vw,64px) 0}
 .portrait {
-  width:min(36%,384px); height:auto; border-radius:24px;
-  mask-image:radial-gradient(ellipse 50% 49% at 50% 49%, #000 52%, #000d 67%, #0005 86%, transparent);
+  width:min(36%,384px); height:auto; aspect-ratio:1; border-radius:16px;
+  object-fit:cover; object-position:center top;
 }
 .identity,.numbers {position:relative}
 .tag,time {font:600 13px/1.45 var(--mono); letter-spacing:.10em; text-transform:uppercase; color:var(--wine)}
