@@ -27,7 +27,10 @@ nav a:hover,.cv:hover,#watch:hover,footer a:hover,.dark summary:hover,.dark butt
 #menu {display:none}
 .cover {overflow:hidden; background:radial-gradient(ellipse at 80% 42%,#321a1c 0%,transparent 42%),var(--ink)}
 .intro {display:flex; align-items:center; justify-content:space-between; gap:32px; min-height:clamp(490px,42vw,680px); padding:clamp(40px,4vw,64px) 0}
-.portrait {order:2; width:min(35%,410px); height:auto; border-radius:24px; box-shadow:0 0 0 1px var(--rule)}
+.portrait {
+  width:min(36%,384px); height:auto; border-radius:24px;
+  mask-image:radial-gradient(ellipse 50% 49% at 50% 49%, #000 52%, #000d 67%, #0005 86%, transparent);
+}
 .identity,.numbers {position:relative}
 .tag,time {font:600 13px/1.45 var(--mono); letter-spacing:.10em; text-transform:uppercase; color:var(--wine)}
 .tag {margin:0 0 24px}
@@ -138,6 +141,8 @@ footer .line {margin-top:70px; padding-top:24px; border-top:1px solid var(--rule
 @media (prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
   .track div {transition:width .5s ease}
+  .portrait {animation:portrait-in .85s ease-out}
+  @keyframes portrait-in {from {opacity:0; transform:translateY(10px)}}
   .pill,.play {transition:transform .25s ease}
   .pill:hover,#watch:hover .play {transform:translateY(-3px)}
 }
@@ -161,7 +166,7 @@ footer .line {margin-top:70px; padding-top:24px; border-top:1px solid var(--rule
   .brand svg {width:30px}
   .cv {padding:7px 12px}
   .intro {min-height:0; flex-direction:column; align-items:flex-start; padding:40px 0 32px}
-  .portrait {width:min(100%,320px); align-self:center}
+  .portrait {width:min(100%,288px); align-self:center}
   h1 {font-size:min(14vw,84px)}
   .tag,time {font-size:12px; letter-spacing:.055em}
   .tag {margin-bottom:16px}
