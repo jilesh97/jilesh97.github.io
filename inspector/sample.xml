@@ -1,0 +1,6 @@
+<testsuite name="release">
+  <testcase name="build" attempt="1"><failure/></testcase>
+  <testcase name="build" attempt="1"><failure/></testcase>
+  <testcase name="build" attempt="2"/>
+  <testcase name="publish" attempt="1"><error/></testcase>
+</testsuite>

@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#67efd0;--line:#273443;--muted:#a4b3c6;--red:#ff8a78}
+body{margin:0;background:#090e16;color:#edf4ff;font:15px/1.5 "Segoe UI",sans-serif}
+header,.row,button,strong,header small,label{display:flex;align-items:center;gap:10px}
+header{padding:18px 4%;border-bottom:1px solid var(--line);background:#0d141f}
+header strong{font-size:22px;letter-spacing:-1px}
+header strong svg{width:30px;height:30px}
+header small{margin-left:auto}
+svg{width:17px;height:17px;color:var(--mint);flex:none}
+code,small,pre,select,span{font:12px/1.6 Consolas,monospace}
+code{color:var(--mint);letter-spacing:1.2px}
+header code,.map code{border-radius:6px;padding:4px 9px;background:#153433}
+small,nav code,span,p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1520px;margin:auto}
+nav{border-right:1px solid var(--line);padding:42px 13px}
+nav code{display:block;margin:0 14px 20px}
+button,select{cursor:pointer;border:1px solid transparent;color:inherit;background:transparent;padding:8px 12px;border-radius:9px}
+button:hover,button:focus-visible,select:hover{background:#223242;color:white}
+nav button{text-align:left;width:100%;padding:14px 10px;margin:5px 0;font-weight:600}
+nav button[aria-current=true]{background:#15302f;border-color:#285652;color:var(--mint)}
+nav small,.node small{display:block;margin-top:5px}
+nav span{width:30px;text-align:center}
+main{min-width:0;padding:30px clamp(18px,3vw,50px)}
+.row,label{justify-content:space-between}
+h1{font-size:clamp(30px,3.6vw,54px);letter-spacing:-.045em;margin:4px 0 0;line-height:1.14}
+p{margin:12px 0 22px;max-width:80ch;overflow-wrap:anywhere}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start}
+section{background:#111a27;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.map{background:radial-gradient(ellipse at top left,#15303577,transparent 70%),radial-gradient(#233243 1px,transparent 1px) 0 0/16px 16px,#101925;margin-bottom:20px}
+.route{display:flex;margin:32px -10px}
+.node{text-align:center;position:relative;flex:1;min-width:0;font-size:13px}
+.node:not(:first-child):before{content:"";position:absolute;top:28px;right:calc(50% + 28px);width:calc(100% - 56px);border-top:2px dashed #4e9e92}
+.node.broken:before{border-color:var(--red)}
+i{display:grid;place-items:center;margin:0 auto 14px;width:56px;height:56px;border-radius:16px;background:#113531;border:1px solid #388574;box-shadow:0 0 30px #53fbd617}
+i svg{width:26px;height:26px}
+.broken i,.map .bad{background:#401f27;border-color:#a54f4b}
+.broken svg,.bad,[role=alert]{color:var(--red)}
+.good,.report code{color:var(--mint)}
+.event{background:#0a111c;border-radius:9px;color:#d3deeb;font-size:14px;padding:12px}
+.tabs{display:flex;margin-top:18px;overflow:auto}
+.tabs button[aria-pressed=true]{color:var(--mint);background:#193030}
+pre{background:#080f17;padding:16px;color:#cbecf3;overflow:auto;border-radius:9px;min-height:145px;margin-bottom:0}
+pre::first-line{color:var(--mint)}
+.controls p,label{font-size:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+label{padding:7px 0;border-top:1px solid var(--line)}
+select{background:#0a111b;border-color:#354353;width:48%;padding:7px 5px;font-size:13px}
+.primary,.hint{justify-content:center;width:100%;margin-top:15px}
+.primary,.primary:hover{background:var(--mint);color:#072823;padding:14px;font-size:15px;font-weight:700}
+.primary:hover{background:#a1ffe9}
+.primary svg{color:inherit}
+.hint{color:var(--muted)}
+.report>svg{width:45px;height:45px}
+.report pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1160px){
+ .layout{display:block}nav{display:flex;padding:10px 18px;overflow:auto;border-bottom:1px solid var(--line)}
+ nav code{display:none}nav button{min-width:max-content;padding:9px;margin:0 4px}
+}
+@media(max-width:870px){
+ .panels{grid-template-columns:100%}main{padding:20px 12px}
+ section{padding:16px}header{flex-wrap:wrap}header strong{font-size:19px}
+ .tabs button{padding:7px}.node,.node small{font-size:11px}
+ header small{font-size:11px}header small svg{display:none}
+}

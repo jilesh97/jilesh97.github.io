@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101011">
+  <title>Jilesh Mehta — DevOps &amp; Platform Engineering</title>
+  <meta name="description" content="Jilesh Mehta, DevOps and platform engineer in Germany. Explore cloud CI, Linux incident replay, Kubernetes troubleshooting and how I use AI to test engineering decisions.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand">
+      <svg width="38" height="36" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <path d="M2 24q0 6 5 6t6-6l4-19M14 30l6-24 4 17L37 6l-6 24"/>
+      </svg>
+      Beyond Automation
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" aria-label="Portfolio">
+      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#ai">AI workflow</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="assets/Jilesh-Mehta-CV.pdf" class="cv">View CV &nbsp;↗</a>
+  </div>
+</header>
+<main id="main">
+  <div class="dark cover">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="name">
+        <div class="art" aria-hidden="true"><img src="assets/loop.webp" alt="" width="1600" height="1600"></div>
+        <div class="identity">
+          <p class="tag"><span class="dot"></span>DevOps &amp; Platform Engineer</p>
+          <h1 id="name">Jilesh Mehta<span>.</span></h1>
+          <p class="promise">I build systems that give<br>developers <em>their time back.</em></p>
+          <div class="actions">
+            <a class="pill" href="#work">Explore work <span>↓</span></a>
+            <a href="https://youtu.be/oc_-jWKqMQ4" id="watch" target="_blank" rel="noopener noreferrer">
+              <span class="avatar"><img src="assets/jilesh-avatar.webp" width="52" height="52" alt=""></span>
+              <span>Meet Jilesh<small>On YouTube ↗</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <div class="numbers">
+        <a href="#experience"><strong>5<span>+</span></strong>Years in build &amp; release engineering</a>
+        <a href="#cloud"><strong>65 <span>→</span> 23–30 <small>min</small></strong>Runtime of one application pipeline</a>
+        <a href="#evidence"><strong>19,000<span>+</span></strong>Failed CI jobs analysed</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" class="wrap block">
+    <p class="tag">Selected work</p>
+    <h2>Faster feedback.<br><em>Better evidence.</em></h2>
+    <article class="pair case" id="cloud">
+      <div>
+        <p class="tag">Cloud infrastructure</p>
+        <h3>Taking the build off the workstation.</h3>
+        <p>I led the move from local workstations to autoscaling GitLab runners on AWS. One application pipeline went from about 65 minutes to 23–30 minutes.</p>
+        <p>Adding machines alone wouldn’t help if every runner had to wait for a tool licence. I tested the toolchain in reusable Windows images and set capacity limits around the licences we had.</p>
+        <details><summary>How I made the runners repeatable</summary>
+          <p>I used PowerShell and Packer to build the images, recorded the installed tool versions and tested licence connectivity before rollout. Terraform kept the runner pool settings in reviewable code.</p>
+          <p>For less active pools, I removed idle capacity. The trade-off is a cold start, so I checked pending work alongside running instances rather than judging the change on compute alone.</p>
+        </details>
+      </div>
+      <div class="panel compare" id="comparison">
+        <div class="toggle" role="group" aria-label="Compare runner environments">
+          <button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button>
+        </div>
+        <div aria-live="polite">
+          <p id="environment">Autoscaling AWS runners</p>
+          <strong id="duration">23–30 min</strong>
+          <div class="track" aria-hidden="true"><div></div></div>
+          <div class="scale"><span>0</span><span>~65 min</span></div>
+          <p id="architecture">GitLab &nbsp;→&nbsp; EC2 runner pool &nbsp;→&nbsp; Build results</p>
+        </div>
+        <small>One representative pipeline, not a fleet average.</small>
+      </div>
+    </article>
+    <article class="pair case" id="evidence">
+      <div>
+        <p class="tag">CI observability</p>
+        <h3>Did the test fail, or did the report arrive twice?</h3>
+        <p>When a dashboard disagreed with the test results, I traced the counts back to the original JUnit files. A retry could produce a new result. Uploading the same file twice could make one result look like two.</p>
+        <p>I led a cross-team rollout of GitLab CI monitoring in Datadog, from agreeing on first-run success with product owners to giving engineers job-level diagnostics.</p>
+        <details><summary>How I investigated 19,000+ failed jobs</summary>
+          <p>I separated jobs allowed to fail from failures that blocked a pipeline, then checked which attempts had been superseded. I compared AI-generated summaries against the end of the job log: an early error could have recovered before a different step failed.</p>
+          <p>I also built notification workflows that checked whether failures persisted before escalating them, with a separate path for evidence that still needed human review.</p>
+        </details>
+      </div>
+      <div class="panel trace">
+        <p class="tag">A synthetic example</p>
+        <div class="event"><code>build / 01</code><span>Failed</span></div>
+        <div class="event duplicate"><code>build / 01</code><span>Duplicate upload</span></div>
+        <div class="event recovered"><code>build / 02</code><span>Passed on retry</span></div>
+        <p>One test. Two attempts. Three rows.</p>
+        <a href="#projects">Try the report inspector ↓</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="dark" id="projects">
+    <div class="wrap block">
+      <p class="tag">Personal projects</p>
+      <h2>Engineering <em>lab.</em></h2>
+      <div class="pair lab">
+        <article>
+          <p class="tag">Linux · Flight recorder</p>
+          <h3>Pulse</h3>
+          <p>What happened just before a process disappeared? Pulse keeps the last 120 samples of Linux activity in a rolling snapshot you can replay offline.</p>
+          <div class="signal">
+            <span>Group memory · Synthetic replay</span>
+            <svg viewBox="0 0 360 63" role="img" aria-label="Group memory peaks at 511 MiB then drops to 72 MiB">
+              <path d="M0 46L72 23 144 10 216 5 288 52 360 51V63H0Z" fill="currentColor" opacity=".12"/>
+              <path d="M0 46L72 23 144 10 216 5 288 52 360 51" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="216" cy="5" r="4" fill="currentColor"/>
+            </svg>
+            <b>511 → 72 MiB</b>
+          </div>
+          <small>Go · Linux · Bash · Docker · systemd</small>
+          <div class="lab-links">
+            <a class="pill" href="#replay">Explore replay <span>↓</span></a>
+            <a href="https://github.com/jilesh97/pulse" aria-label="Pulse on GitHub">GitHub ↗</a>
+          </div>
+        </article>
+        <article>
+          <p class="tag">Kubernetes · Incident simulator</p>
+          <h3>KubeRescue</h3>
+          <p>Checkout returns HTTP 503, but both pods look healthy. Trace the request and fix the fault in your browser, or recreate it on a disposable Kind cluster.</p>
+          <div class="signal">
+            <span>Checkout · Browser simulation</span>
+            <div class="route">Client <i></i> Service <i></i> 0 endpoints</div>
+            <b>HTTP 503</b>
+          </div>
+          <small>Go · Kubernetes · Helm · Docker · FastAPI · React</small>
+          <div class="lab-links">
+            <a class="pill" href="kuberescue/index.html">Launch simulator <span>↗</span></a>
+            <a href="https://github.com/jilesh97/kuberescue" aria-label="KubeRescue on GitHub">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+      <details id="replay" class="ruled">
+        <summary>Pulse / Replay a synthetic incident</summary>
+        <p>Drag through six samples from the <a href="https://github.com/jilesh97/pulse/blob/main/examples/incident.json">example recording</a>. Watch what happens to PID 4242 as the group approaches its 512 MiB limit.</p>
+        <input type="range" min="0" max="5" value="3" id="sample" aria-label="Pulse sample">
+        <output for="sample" id="reading"></output>
+        <p>The group recorded one out-of-memory kill. PID 4242 disappeared in the same interval, but the counter doesn’t identify the victim.</p>
+      </details>
+      <details class="ruled">
+        <summary>KubeRescue / 8 of 8 incidents reproduced and recovered on Kubernetes</summary>
+        <p>In one live test the Deployment was ready but the Service had no endpoints. In another the old pod served traffic while the new image failed to pull. That’s why the Go CLI checks both rollout completion and the HTTP response.</p>
+        <a href="https://github.com/jilesh97/kuberescue#live-validation">See all eight test results ↗</a>
+      </details>
+    </div>
+    <div class="wrap block pair ruled">
+      <div>
+        <p class="tag">Working prototype</p>
+        <h3>CI Report <em>Inspector.</em></h3>
+        <p>I built this small tool to show how a retry changes the answer to “What’s still broken?” The sample adds a failing publish step to the build example above.</p>
+        <p>Try removing <code>&lt;error/&gt;</code> from the final test, then run the analysis. Everything runs in your browser.</p>
+        <a class="pill" href="assets/inspector.zip" download>Python source &amp; tests <span>↓</span></a>
+        <details><summary>What the prototype assumes</summary>
+          <p>One named suite, one run. Each test has a name, optional class and an explicit numeric <code>attempt</code> attribute added for this demo. The highest attempt wins. Repeated identical outcomes for the same attempt count once. Conflicts stop the analysis.</p>
+          <p>The browser uses JavaScript. The download includes a Python CLI, the same sample and tests. Real release decisions also need a complete inventory of expected tests and a policy for accepting reruns.</p>
+        </details>
+      </div>
+      <div class="terminal">
+        <div class="line"><code>sample.xml</code><button id="edit" aria-controls="editor" aria-expanded="false">Edit XML</button></div>
+        <div id="editor" hidden>
+          <textarea aria-label="Synthetic JUnit XML" spellcheck="false" maxlength="32000" rows="9"><testsuite name="release">
+  <testcase name="build" attempt="1"><failure/></testcase>
+  <testcase name="build" attempt="1"><failure/></testcase>
+  <testcase name="build" attempt="2"/>
+  <testcase name="publish" attempt="1"><error/></testcase>
+</testsuite></textarea>
+          <div class="line"><button id="run">Run analysis</button><button id="reset">Reset sample</button></div>
+        </div>
+        <p id="problem" role="alert" hidden></p>
+        <div id="result" aria-live="polite" hidden>
+          <div class="counts"><div><b id="raw"></b>Failed rows</div><span>→</span><div><b id="remaining"></b>Still failing</div></div>
+          <div id="rows"></div>
+          <small id="duplicates"></small>
+        </div>
+        <noscript>Enable JavaScript to edit the data, or download the Python version.</noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block pair" id="ai">
+    <div>
+      <p class="tag">AI-assisted engineering</p>
+      <h2>How I work<br><em>with AI.</em></h2>
+      <p>I use AI to narrow down why a build failed, turn repetitive tasks into scripts and catch edge cases before I ship a change.</p>
+      <p>I start with the goal, the constraints and what a good result looks like. Then I give AI agents focused tasks and check their suggestions against logs, tests and actual system behaviour.</p>
+    </div>
+    <div class="workflow">
+      <details open>
+        <summary>01 &nbsp; Troubleshoot CI/CD failures</summary>
+        <p>I ask AI to compare logs from passing and failing runs, group recurring errors and suggest likely causes. For each one, I ask what evidence would rule it out.</p>
+      </details>
+      <details>
+        <summary>02 &nbsp; Write code and automate tasks</summary>
+        <p>I describe the manual steps, expected inputs and what should happen if a step fails. I use AI to draft scripts, refactor code and turn repeated CI/CD steps into reusable pipeline components.</p>
+      </details>
+      <details>
+        <summary>03 &nbsp; Review code and infrastructure</summary>
+        <p>I ask a separate agent to review a change against the original requirements. I want to know which assumptions might be wrong, what else the change could affect and how I could roll it back.</p>
+      </details>
+      <details>
+        <summary>04 &nbsp; Test and document fixes</summary>
+        <p>I use AI to turn a failure into a regression test. I check that the test fails before the fix and passes afterwards, then use the verified steps to draft a troubleshooting guide.</p>
+      </details>
+      <p>My rules: keep private data out of prompts, test changes in isolation and require human approval before deployment.</p>
+    </div>
+  </section>
+
+  <section class="wrap block pair ruled" id="experience">
+    <div class="story">
+      <p class="tag">Experience</p>
+      <h2>It started with<br><em>a USB stick.</em></h2>
+      <img src="assets/jilesh.webp" width="768" height="960" alt="Jilesh Mehta in a charcoal suit">
+      <p>During an internship I walked software across the room on a USB stick. A mentor pulled up a chair and showed me how to automate that trip. Today, when a junior engineer asks for help, I remember that chair.</p>
+      <a href="https://youtu.be/oc_-jWKqMQ4" target="_blank" rel="noopener noreferrer">Watch my full introduction on YouTube ↗</a>
+    </div>
+    <ol class="career">
+      <li><time>Aug 2022 – Present</time><h3>Senior DevOps Engineer</h3><b>Mercedes-Benz · Sindelfingen</b><p>I lead CI improvements across teams, build AWS runner images and develop shared Python tools. I mentor engineers and run practical sessions on GitLab workflows and monorepo development.</p></li>
+      <li><time>Nov 2021 – Jul 2022</time><h3>Build &amp; Release Developer</h3><b>ASAP Engineering · Friedrichshafen</b><p>I built Jenkins pipelines for multiple CMake targets, automated releases with Python and migrated Conan packages between Artifactory instances.</p></li>
+      <li><time>Mar – Oct 2021</time><h3>Master’s thesis in CI optimisation</h3><b>Cognex · Aachen</b><p>Which test should run first? I developed a test-prioritisation algorithm to shorten feedback cycles across multiple devices.</p></li>
+      <li><time>Aug – Dec 2020</time><h3>Software Development Intern</h3><b>Keysight Technologies · Böblingen</b><p>I wrote Jenkins pipelines in Groovy and automated release steps through the Jira API.</p></li>
+      <li><time>Sep 2019 – Jul 2020</time><h3>Digital Solutions &amp; IT Internships</h3><b>Rolls-Royce Power Systems · Friedrichshafen</b><p>I configured cross-platform build agents, delivered Azure DevOps pipelines and wrote Python and Bash tools for Raspberry Pi devices.</p></li>
+    </ol>
+  </section>
+  <section class="wrap block pair ruled" id="skills">
+    <div><p class="tag">Technical skills</p><h2>My toolkit.</h2></div>
+    <dl>
+      <dt>Continuous delivery</dt><dd>GitLab CI/CD, reusable components, GitLab Runner, GitHub Actions, Jenkins, Azure DevOps, GitLab Pages</dd>
+      <dt>Cloud &amp; infrastructure</dt><dd>AWS EC2, Terraform, Packer, Ansible, Windows</dd>
+      <dt>Containers &amp; orchestration</dt><dd>Docker, Kubernetes, Helm, Kind</dd>
+      <dt>Linux systems</dt><dd>procfs, cgroups v2, systemd, resource monitoring</dd>
+      <dt>Programming &amp; scripting</dt><dd>Python, Go, PowerShell, Bash, Groovy, JavaScript, React</dd>
+      <dt>APIs &amp; testing</dt><dd>FastAPI, REST APIs, pytest, Go tests, JUnit XML, Vector CANoe</dd>
+      <dt>Build &amp; release</dt><dd>CMake, Conan, JFrog Artifactory, Git, Sphinx</dd>
+      <dt>Observability</dt><dd>Datadog CI Visibility, Grafana, dashboards as code, incident and notification workflows</dd>
+      <dt>AI-assisted engineering</dt><dd>Agent coordination, structured prompts, code review, regression test design</dd>
+    </dl>
+  </section>
+  <section class="wrap block pair ruled" id="education">
+    <div><p class="tag">Academic background</p><h2>Education.</h2></div>
+    <div class="degrees">
+      <time>2019 – 2021</time><h3>M.Sc. Information Engineering and Computer Sciences</h3><p>Rhine-Waal University of Applied Sciences · Germany</p>
+      <time>2014 – 2018</time><h3>B.E. Computer Engineering</h3><p>Gujarat Technological University · India</p>
+    </div>
+  </section>
+</main>
+<footer class="dark" id="contact">
+  <div class="wrap block">
+    <p class="tag">Contact · Based in Germany</p>
+    <h2>What’s slowing<br><em>your team down?</em></h2>
+    <a class="email" href="mailto:jilesh.mehta97@gmail.com">jilesh.mehta97@gmail.com ↗</a>
+    <div class="line"><a href="assets/Jilesh-Mehta-CV.pdf" download>Download CV ↓</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>
