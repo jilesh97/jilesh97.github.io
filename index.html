@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101011">
   <title>Jilesh Mehta — DevOps &amp; Platform Engineering</title>
-  <meta name="description" content="Jilesh Mehta, DevOps and platform engineer in Germany. Explore cloud CI, Linux incident replay, Kubernetes troubleshooting and how I use AI to test engineering decisions.">
-  <link rel="stylesheet" href="style.css?v=portrait-3">
+  <meta name="description" content="Jilesh Mehta, senior DevOps and platform engineer in Germany. Explore cloud CI runners, reusable GitLab CI/CD components, Linux incident replay, Kubernetes troubleshooting and how I use AI to test engineering decisions.">
+  <link rel="stylesheet" href="style.css?v=experience-1">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
     <div class="wrap">
       <section class="intro" aria-labelledby="name">
         <div class="identity">
-          <p class="tag"><span class="dot"></span>DevOps &amp; Platform Engineer</p>
+          <p class="tag"><span class="dot"></span>Senior DevOps &amp; Platform Engineer</p>
           <h1 id="name">Jilesh Mehta<span>.</span></h1>
           <p class="promise">I build systems that give<br>developers <em>their time back.</em></p>
           <div class="actions">
@@ -48,6 +48,7 @@
         <a href="#experience"><strong>5<span>+</span></strong>Years in build &amp; release engineering</a>
         <a href="#cloud"><strong>65 <span>→</span> 23–30 <small>min</small></strong>Runtime of one application pipeline</a>
         <a href="#evidence"><strong>19,000<span>+</span></strong>Failed CI jobs analysed</a>
+        <a href="#cloud"><strong>97.8<span>%</span></strong>Fewer running instances in five low-use runner pools</a>
       </div>
     </div>
   </div>
@@ -59,11 +60,11 @@
       <div>
         <p class="tag">Cloud infrastructure</p>
         <h3>Taking the build off the workstation.</h3>
-        <p>I led the move from local workstations to autoscaling GitLab runners on AWS. One application pipeline went from about 65 minutes to 23–30 minutes.</p>
-        <p>Adding machines alone wouldn’t help if every runner had to wait for a tool licence. I tested the toolchain in reusable Windows images and set capacity limits around the licences we had.</p>
+        <p>I built autoscaling GitLab runners on AWS and moved our builds off local workstations. One application pipeline went from about 65 minutes to 23–30 minutes.</p>
+        <p>Adding machines alone wouldn’t help if every runner had to wait for a tool licence. I tested the toolchain in reusable Windows images, sized each pool to the licences we had and raised the limit only when more licences arrived.</p>
         <details><summary>How I made the runners repeatable</summary>
           <p>I used PowerShell and Packer to build the images, recorded the installed tool versions and tested licence connectivity before rollout. Terraform kept the runner pool settings in reviewable code.</p>
-          <p>For less active pools, I removed idle capacity. The trade-off is a cold start, so I checked pending work alongside running instances rather than judging the change on compute alone.</p>
+          <p>For five low-use pools, I removed idle capacity with Terraform, reducing average running instances by 97.8% while queue contention stayed near zero. The trade-off is a cold start, so I checked pending work alongside running instances rather than judging the change on compute alone.</p>
         </details>
       </div>
       <div class="panel compare" id="comparison">
@@ -88,7 +89,7 @@
         <p>I led a cross-team rollout of GitLab CI monitoring in Datadog, from agreeing on first-run success with product owners to giving engineers job-level diagnostics.</p>
         <details><summary>How I investigated 19,000+ failed jobs</summary>
           <p>I separated jobs allowed to fail from failures that blocked a pipeline, then checked which attempts had been superseded. I compared AI-generated summaries against the end of the job log: an early error could have recovered before a different step failed.</p>
-          <p>I also built notification workflows that checked whether failures persisted before escalating them, with a separate path for evidence that still needed human review.</p>
+          <p>I also engineered incident-management workflows with retry-aware failure validation, alert deduplication and automated escalation, with a separate path for evidence that still needed human review.</p>
         </details>
       </div>
       <div class="panel trace">
@@ -98,6 +99,29 @@
         <div class="event recovered"><code>build / 02</code><span>Passed on retry</span></div>
         <p>One test. Two attempts. Three rows.</p>
         <a href="#projects">Try the report inspector ↓</a>
+      </div>
+    </article>
+    <article class="pair case" id="components">
+      <div>
+        <p class="tag">Reusable CI/CD components</p>
+        <h3>Write the test job once.</h3>
+        <p>Teams were copying the same test jobs between repositories. I designed reusable GitLab CI/CD components for automated testing, quality gates and test-result integration, starting with a Vector CANoe4SW smoke test that blocks a merge request when it fails.</p>
+        <p>I also developed reusable Python CLI tooling to standardise test execution, configuration handling and dependency management, replacing four standalone scripts and testing the logic with pytest.</p>
+        <details><summary>How I kept shared components safe to change</summary>
+          <p>Each repository pins a component version, so a change doesn’t reach every pipeline at once. New behaviour, such as publishing test results to Datadog, stayed optional and non-blocking. When a supplier team hit an access problem, I reverted the change and re-enabled it once access was fixed.</p>
+          <p>I moved licence retries out of pipeline YAML into tested Python code. Verbose retry output had been making real test failures look like licence errors.</p>
+        </details>
+      </div>
+      <div class="panel trace component">
+        <p class="tag">A synthetic example</p>
+<pre><code>include:
+  - component: ci/sil@2.4.0
+    inputs:
+      report: junit
+      publish_results: false</code></pre>
+        <div class="event"><code>repository-a</code><span>Pinned to 2.4.0</span></div>
+        <div class="event"><code>repository-b</code><span>Pinned to 2.3.1</span></div>
+        <p>One definition. Each repository chooses when to upgrade.</p>
       </div>
     </article>
   </section>
@@ -226,24 +250,30 @@
       <a href="https://youtu.be/oc_-jWKqMQ4" target="_blank" rel="noopener noreferrer">Watch my full introduction on YouTube ↗</a>
     </div>
     <ol class="career">
-      <li><time>Aug 2022 – Present</time><h3>Senior DevOps Engineer</h3><b>Mercedes-Benz · Sindelfingen</b><p>I lead CI improvements across teams, build AWS runner images and develop shared Python tools. I mentor engineers and run practical sessions on GitLab workflows and monorepo development.</p></li>
+      <li><time>Aug 2022 – Present</time><h3>Senior DevOps Engineer</h3><b>Mercedes-Benz · Sindelfingen</b>
+        <p>I build the infrastructure and shared tooling behind automotive software delivery: autoscaling AWS GitLab runners with licence-aware Windows images, reusable GitLab CI/CD components for automated testing, and Python CLI tools tested with pytest.</p>
+        <p>I designed Git branching strategies, automated release workflows and software artifact traceability for embedded software. I led a cross-team Datadog observability rollout and engineered incident workflows with retry-aware validation and alert deduplication.</p>
+        <p>In 2026 I served as acting Scrum Master for a 16-person team for three months. I mentor engineers and run practical sessions on GitLab workflows and monorepo development.</p></li>
       <li><time>Nov 2021 – Jul 2022</time><h3>Build &amp; Release Developer</h3><b>ASAP Engineering · Friedrichshafen</b><p>I built Jenkins pipelines for multiple CMake targets, automated releases with Python and migrated Conan packages between Artifactory instances.</p></li>
       <li><time>Mar – Oct 2021</time><h3>Master’s thesis in CI optimisation</h3><b>Cognex · Aachen</b><p>Which test should run first? I developed a test-prioritisation algorithm to shorten feedback cycles across multiple devices.</p></li>
-      <li><time>Aug – Dec 2020</time><h3>Software Development Intern</h3><b>Keysight Technologies · Böblingen</b><p>I wrote Jenkins pipelines in Groovy and automated release steps through the Jira API.</p></li>
-      <li><time>Sep 2019 – Jul 2020</time><h3>Digital Solutions &amp; IT Internships</h3><b>Rolls-Royce Power Systems · Friedrichshafen</b><p>I configured cross-platform build agents, delivered Azure DevOps pipelines and wrote Python and Bash tools for Raspberry Pi devices.</p></li>
+      <li><time>Aug – Dec 2020</time><h3>Software Development Intern</h3><b>Keysight Technologies · Böblingen</b><p>I administered build servers, extended the CI/CD platform with Groovy Jenkinsfiles and automated releases through the Jira API.</p></li>
+      <li><time>Apr – Jul 2020</time><h3>Intern, Digital IT Platforms &amp; Solutions</h3><b>Rolls-Royce Power Systems (MTU) · Friedrichshafen</b><p>I maintained Azure DevOps pipelines with build agents on Raspberry Pi devices, refactored Python and Bash code and planned work with the Product Owner.</p></li>
+      <li><time>Sep 2019 – Feb 2020</time><h3>Intern, Digital Solutions</h3><b>Rolls-Royce Power Systems (MTU) · Friedrichshafen</b><p>I interviewed users to shape the product backlog, developed a Python interface, checked database records with SQL and automated deployments to development, test and production.</p></li>
     </ol>
   </section>
   <section class="wrap block pair ruled" id="skills">
     <div><p class="tag">Technical skills</p><h2>My toolkit.</h2></div>
     <dl>
-      <dt>Continuous delivery</dt><dd>GitLab CI/CD, reusable components, GitLab Runner, GitHub Actions, Jenkins, Azure DevOps, GitLab Pages</dd>
-      <dt>Cloud &amp; infrastructure</dt><dd>AWS EC2, Terraform, Packer, Ansible, Windows</dd>
+      <dt>Continuous delivery</dt><dd>GitLab CI/CD, reusable components, quality gates, GitLab Runner, GitHub Actions, Jenkins, Azure DevOps, GitLab Pages</dd>
+      <dt>Cloud &amp; infrastructure</dt><dd>AWS EC2, Terraform, Packer, Ansible, licence-aware Windows and Linux runner images</dd>
       <dt>Containers &amp; orchestration</dt><dd>Docker, Kubernetes, Helm, Kind</dd>
       <dt>Linux systems</dt><dd>procfs, cgroups v2, systemd, resource monitoring</dd>
-      <dt>Programming &amp; scripting</dt><dd>Python, Go, PowerShell, Bash, Groovy, JavaScript, React</dd>
-      <dt>APIs &amp; testing</dt><dd>FastAPI, REST APIs, pytest, Go tests, JUnit XML, Vector CANoe</dd>
-      <dt>Build &amp; release</dt><dd>CMake, Conan, JFrog Artifactory, Git, Sphinx</dd>
+      <dt>Programming &amp; scripting</dt><dd>Python, Go, PowerShell, Bash, Groovy, JavaScript, SQL, React</dd>
+      <dt>APIs &amp; testing</dt><dd>FastAPI, REST APIs, pytest, Go tests, JUnit XML</dd>
+      <dt>Build &amp; release</dt><dd>CMake, Conan, JFrog Artifactory, Git branching and release strategies, sparse checkout, CODEOWNERS, Sphinx</dd>
+      <dt>Embedded test tooling</dt><dd>Vector CANoe, CANoe4SW, vVIRTUALtarget, MATLAB, TargetLink, TPT, Astrée, MXAM, software- and hardware-in-the-loop testing</dd>
       <dt>Observability</dt><dd>Datadog CI Visibility, Grafana, dashboards as code, incident and notification workflows</dd>
+      <dt>Ways of working</dt><dd>Scrum, backlog refinement, PI planning, code review, mentoring</dd>
       <dt>AI-assisted engineering</dt><dd>Agent coordination, structured prompts, code review, regression test design</dd>
     </dl>
   </section>
